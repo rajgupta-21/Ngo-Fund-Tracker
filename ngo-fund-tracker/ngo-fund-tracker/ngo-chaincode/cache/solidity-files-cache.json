@@ -1,0 +1,40 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "C:\\Users\\muska\\OneDrive\\Desktop\\Blockchain github\\ngo-fund-tracker\\ngo-fund-tracker\\ngo-chaincode\\contracts\\NGOFundTracker.sol": {
+      "lastModificationDate": 1773054299562,
+      "contentHash": "267356c02c39d1ec1bfef37f1d208801",
+      "sourceName": "contracts/NGOFundTracker.sol",
+      "solcConfig": {
+        "version": "0.8.19",
+        "settings": {
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.19"
+      ],
+      "artifacts": [
+        "NGOFundTracker"
+      ]
+    }
+  }
+}

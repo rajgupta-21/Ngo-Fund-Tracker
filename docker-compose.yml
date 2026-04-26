@@ -1,0 +1,79 @@
+version: "3.8"
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: ngo-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - ngo-network
+
+  hardhat:
+    build:
+      context: ./ngo-fund-tracker/ngo-chaincode
+      dockerfile: ../Dockerfile.hardhat
+    container_name: ngo-hardhat
+    restart: unless-stopped
+    ports:
+      - "8545:8545"
+    volumes:
+      - hardhat_data:/hardhat/data
+    networks:
+      - ngo-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8545"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./ngo-fund-tracker/ngo-rest-api-mongodb/ngo-fund-tracker/ngo-rest-api
+      dockerfile: ../../../../Dockerfile.api
+    container_name: ngo-api
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - MONGO_URI=mongodb://mongodb:27017/ngo-fund-tracker
+      - RPC_URL=http://hardhat:8545
+    volumes:
+      - ./ngo-fund-tracker/ngo-rest-api-mongodb/ngo-fund-tracker/ngo-rest-api/config:/app/config:ro
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      hardhat:
+        condition: service_healthy
+    networks:
+      - ngo-network
+
+  ui:
+    build:
+      context: ./ngo-fund-tracker/ngo-ui
+      dockerfile: ../../Dockerfile.ui
+    container_name: ngo-ui
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_URL=http://localhost:3001
+      - NEXT_PUBLIC_RPC_URL=http://localhost:8545
+    depends_on:
+      - api
+    networks:
+      - ngo-network
+
+volumes:
+  mongodb_data:
+  hardhat_data:
+
+networks:
+  ngo-network:
+    driver: bridge

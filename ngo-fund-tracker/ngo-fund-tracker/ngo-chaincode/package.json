@@ -1,0 +1,15 @@
+{
+  "name": "ngo-chaincode",
+  "version": "1.0.0",
+  "description": "NGO Fund Tracker Smart Contracts",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "node": "hardhat node",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  }
+}
